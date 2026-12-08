@@ -62,15 +62,17 @@ def count_sentences(text):
     return len(sentences)
 
 
-print("\n===== NEWS ARTICLE ANALYSIS =====")
+def main():
+    print("\n===== NEWS ARTICLE ANALYSIS =====")
 
-try:
-    with open("news_article.txt", "r", encoding="utf-8") as file:
-        article_text = file.read()
-except FileNotFoundError:
-    print("Error: news_article.txt was not found.")
-    print("Place the article in 'news_article.txt' in this directory, then run the program again.")
-else:
+    try:
+        with open("news_article.txt", "r", encoding="utf-8") as file:
+            article_text = file.read()
+    except FileNotFoundError:
+        print("Error: news_article.txt was not found.")
+        print("Place the article in 'news_article.txt' in this directory, then run the program again.")
+        return
+
     print("Most common word:",
           identify_most_common_word(article_text))
 
@@ -97,3 +99,7 @@ else:
         if choice != "yes":
             print("Thank you for using the News Article Analyzer!")
             break
+
+
+if __name__ == "__main__":
+    main()
